@@ -1,0 +1,27 @@
+import java.util.Scanner;
+class HillCipher {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter message: ");
+        String msg = sc.next().toUpperCase();
+        int len = msg.length();
+        if (len % 2 != 0) msg += "X";
+        int[][] key = {{3,3},{2,5}}, inv = {{15,17},{20,9}};
+        StringBuilder enc = new StringBuilder(), dec = new StringBuilder();
+        // ENCRYPTION
+        for (int i = 0; i < msg.length(); i += 2) {
+            int a = msg.charAt(i)-'A', b = msg.charAt(i+1)-'A';
+            enc.append((char)((key[0][0]*a + key[0][1]*b)%26 + 'A'));
+            enc.append((char)((key[1][0]*a + key[1][1]*b)%26 + 'A'));
+        }
+        // DECRYPTION (use ciphertext)
+        for (int i = 0; i < enc.length(); i += 2) {
+            int a = enc.charAt(i)-'A', b = enc.charAt(i+1)-'A';
+            dec.append((char)((inv[0][0]*a + inv[0][1]*b)%26 + 'A'));
+            dec.append((char)((inv[1][0]*a + inv[1][1]*b)%26 + 'A'));
+        }
+        System.out.println("Encrypted Text: " + enc);
+        System.out.println("Decrypted Text: " + dec.substring(0,len));
+        sc.close();
+    }
+}
